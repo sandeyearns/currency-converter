@@ -1,0 +1,12 @@
+.env
+.git
+.gitignore
+__pycache__/
+*.pyc
+.venv/
+venv/
+tests/
+*.ipynb
+README.md
+pytest.ini
+requirements-dev.txt

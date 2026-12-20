@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Currency Converter</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Currency Converter</h1>
+    <p class="sub">Daily exchange rates from Frankfurter. Free, no API key needed.</p>
+  </header>
+
+  <main>
+    <!-- 1. Normal converter: amount + two currencies -->
+    <section class="card">
+      <h2>Convert</h2>
+      <form id="convert-form" class="row">
+        <label>Amount
+          <input id="amount" type="number" min="0" step="any" value="100" required>
+        </label>
+        <label>From
+          <input id="base" list="codes" value="CAD" maxlength="3" autocomplete="off" required>
+        </label>
+        <button type="button" id="swap" class="icon" aria-label="Swap currencies" title="Swap currencies">&#8644;</button>
+        <label>To
+          <input id="target" list="codes" value="NPR" maxlength="3" autocomplete="off" required>
+        </label>
+        <button type="submit" id="convert-btn" class="primary">Convert</button>
+      </form>
+      <datalist id="codes">
+        <option value="CAD"><option value="NPR"><option value="USD"><option value="EUR">
+        <option value="GBP"><option value="INR"><option value="AUD"><option value="JPY">
+        <option value="CNY"><option value="CHF"><option value="AED"><option value="SGD">
+        <option value="NZD"><option value="SEK"><option value="NOK"><option value="DKK">
+        <option value="KRW"><option value="MYR"><option value="THB"><option value="ZAR">
+        <option value="BRL"><option value="MXN"><option value="TRY"><option value="HKD">
+        <option value="SAR"><option value="QAR"><option value="PKR"><option value="BDT">
+        <option value="LKR">
+      </datalist>
+      <div id="result" class="result" aria-live="polite"></div>
+    </section>
+
+    <!-- 2. Ask in plain English (uses the Groq LLM) -->
+    <section class="card">
+      <h2>Ask in plain English</h2>
+      <form id="ask-form" class="row">
+        <label class="grow">Your question
+          <input id="question" type="text" maxlength="300" value="How many NPR will I get for 250 CAD?" required>
+        </label>
+        <button type="submit" id="ask-btn" class="primary">Ask</button>
+      </form>
+      <p class="hint">The AI picks the currencies, then our code fetches the real rate and does the maths.
+        Needs the server to have a free Groq key.</p>
+      <div id="ask-result" class="result" aria-live="polite"></div>
+    </section>
+
+    <!-- 3. Rate history chart -->
+    <section class="card">
+      <div class="title-row">
+        <h2>Rate history: <span id="history-title">CAD to NPR</span></h2>
+        <div id="ranges" class="ranges" role="group" aria-label="Time range">
+          <button type="button" data-days="7">7D</button>
+          <button type="button" data-days="30" class="active" aria-pressed="true">30D</button>
+          <button type="button" data-days="90">90D</button>
+          <button type="button" data-days="365">1Y</button>
+        </div>
+      </div>
+      <canvas id="chart" height="260" role="img" aria-label="Line chart of the exchange rate over time"></canvas>
+      <div id="hover-info" class="hint">Move over the chart to see a day's rate.</div>
+      <div id="history-msg" class="hint" aria-live="polite"></div>
+      <div id="history-stats" class="stats"></div>
+    </section>
+  </main>
+
+  <footer>
+    Exchange rates: Frankfurter (frankfurter.dev). These are daily reference rates, not live bank quotes,
+    so a bank or money-transfer service will show a slightly different rate.
+  </footer>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
